@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 750px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+        .summary { background: #f3f4f6; padding: 20px; border-radius: 8px; margin-bottom: 25px; }
+        .result-card { border-left: 5px solid; padding: 15px; margin-bottom: 15px; background: #fff; border-top: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee; }
+        .correct { border-left-color: #16a34a; }
+        .incorrect { border-left-color: #dc2626; }
+    </style>
+</head>
+<body>
+    <div class="summary">
+        <h1>Exam Results for {{ student_name }}</h1>
+        <h2>Score: {{ score }} / {{ total }} ({{ percentage }}%)</h2>
+        <a href="/">Take Exam Again</a>
+    </div>
+
+    {% for item in breakdown %}
+    <div class="result-card {{ 'correct' if item.is_correct else 'incorrect' }}">
+        <p><strong>Q{{ loop.index }}: {{ item.question_text }}</strong></p>
+        <p>Your Answer: <strong>{{ item.student_answer }}</strong> | Correct Answer: <strong>{{ item.correct_answer }}</strong></p>
+        <p>{{ '✅ Correct' if item.is_correct else '❌ Incorrect' }}</p>
+    </div>
+    {% endfor %}
+</body>
+</html>

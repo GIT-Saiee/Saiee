@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Multiple Choice Exam</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 750px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+        .question-card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; margin-bottom: 20px; background: #fafafa; }
+        .option-label { display: block; margin: 8px 0; cursor: pointer; }
+        .badge { font-size: 0.8em; background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 4px; }
+        input[type="text"] { padding: 8px; width: 100%; max-width: 300px; margin-bottom: 20px; }
+        button { background: #2563eb; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 6px; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <h1>Multiple Choice Exam</h1>
+    <form method="POST">
+        <label for="student_name"><strong>Student Full Name:</strong></label><br>
+        <input type="text" id="student_name" name="student_name" required placeholder="Enter your name">
+
+        {% for q in exam %}
+        <div class="question-card">
+            <p>
+                <strong>Q{{ loop.index }}: {{ q.text }}</strong>
+                {% if q.allow_multiple %}
+                    <span class="badge">Multiple Answers</span>
+                {% endif %}
+            </p>
+
+            {% for opt in q.options %}
+            <label class="option-label">
+                <input 
+                    type="{{ 'checkbox' if q.allow_multiple else 'radio' }}" 
+                    name="question_{{ q.id }}" 
+                    value="{{ opt.label }}"
+                    {% if not q.allow_multiple %}required{% endif %}
+                >
+                <strong>{{ opt.label }})</strong> {{ opt.text }}
+            </label>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="submit">Submit Exam</button>
+    </form>
+</body>
+</html>
